@@ -1,0 +1,285 @@
+/* ==================== تنظیمات پایه ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #1e3a8a;      /* آبی تیره دانشگاهی */
+    --primary-hover: #2749b8;
+    --accent-color: #f59e0b;        /* طلایی */
+    --bg-color: #f4f6fb;
+    --card-bg: #ffffff;
+    --text-color: #1f2937;
+    --text-muted: #6b7280;
+    --border-color: #d1d5db;
+    --success-color: #16a34a;
+    --shadow: 0 4px 16px rgba(30, 58, 138, 0.08);
+    --radius: 12px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2ff 0%, #f4f6fb 100%);
+    color: var(--text-color);
+    line-height: 1.8;
+    min-height: 100vh;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ==================== منوی ناوبری ==================== */
+nav {
+    width: 100%;
+    max-width: 900px;
+    background: linear-gradient(135deg, var(--primary-color), #2d4fa8);
+    padding: 14px 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    font-size: 15px;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-1px);
+}
+
+/* حذف جداکننده‌های متنی داخل منو */
+nav a:not(:last-child)::after {
+    content: "";
+}
+
+/* ==================== خط جداکننده ==================== */
+hr {
+    width: 100%;
+    max-width: 900px;
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    margin: 24px 0;
+    opacity: 0.25;
+}
+
+/* ==================== تیترها ==================== */
+h1 {
+    color: var(--primary-color);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 14px;
+}
+
+h1::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 4px;
+    background: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* ==================== تصویر دانشگاه ==================== */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 0 auto 28px;
+}
+
+/* ==================== کارت محتوا ==================== */
+body > p,
+body > img,
+body > h1,
+body > form {
+    width: 100%;
+    max-width: 900px;
+}
+
+body > p {
+    background: var(--card-bg);
+    padding: 22px 26px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    text-align: justify;
+    color: var(--text-color);
+    border-right: 4px solid var(--accent-color);
+}
+
+/* ==================== فرم ثبت‌نام ==================== */
+form {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 640px !important;
+    margin: 0 auto;
+}
+
+form p {
+    margin-bottom: 20px;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 15px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text-color);
+    background: #f9fafb;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+select:focus {
+    border-color: var(--primary-color);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.12);
+}
+
+input::placeholder {
+    color: var(--text-muted);
+}
+
+/* فیلد فایل */
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #f9fafb;
+    border: 2px dashed var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+input[type="file"]:hover {
+    border-color: var(--primary-color);
+    background: #eef2ff;
+}
+
+input[type="file"]::file-selector-button {
+    padding: 8px 16px;
+    margin-left: 10px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--primary-hover);
+}
+
+/* ==================== دکمه ارسال ==================== */
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
+    margin-top: 8px;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(30, 58, 138, 0.4);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.3);
+}
+
+/* ==================== استایل صفحه درباره ما ==================== */
+body > p strong {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* ==================== ریسپانسیو ==================== */
+@media (max-width: 640px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    nav {
+        padding: 10px;
+        gap: 4px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    form {
+        padding: 22px 18px;
+    }
+
+    body > p {
+        padding: 18px;
+        font-size: 15px;
+    }
+}
