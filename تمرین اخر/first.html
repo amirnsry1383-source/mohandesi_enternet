@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>ماشین حساب ساده</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Tahoma, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .calculator {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      width: 320px;
+    }
+
+    .calculator h2 {
+      text-align: center;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    input[type="number"],
+    select {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      border-color: #667eea;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #5563c1;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f4f4f4;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>ماشین حساب</h2>
+
+    <div class="row">
+      <input type="number" id="num1" placeholder="عدد اول">
+    </div>
+
+    <div class="row">
+      <select id="operator">
+        <option value="+">+</option>
+        <option value="-">−</option>
+        <option value="*">×</option>
+        <option value="/">÷</option>
+      </select>
+      <input type="number" id="num2" placeholder="عدد دوم">
+    </div>
+
+    <button onclick="calculate()">محاسبه</button>
+
+    <div class="result" id="result">نتیجه اینجا نمایش داده می‌شود</div>
+  </div>
+
+  <script>
+    function calculate() {
+      const num1 = parseFloat(document.getElementById('num1').value);
+      const num2 = parseFloat(document.getElementById('num2').value);
+      const op = document.getElementById('operator').value;
+      const resultBox = document.getElementById('result');
+
+      if (isNaN(num1) || isNaN(num2)) {
+        resultBox.textContent = '⚠️ لطفاً هر دو عدد را وارد کنید';
+        return;
+      }
+
+      let result;
+      switch (op) {
+        case '+': result = num1 + num2; break;
+        case '-': result = num1 - num2; break;
+        case '*': result = num1 * num2; break;
+        case '/':
+          if (num2 === 0) {
+            resultBox.textContent = '❌ تقسیم بر صفر مجاز نیست';
+            return;
+          }
+          result = num1 / num2;
+          break;
+      }
+
+      resultBox.textContent = `نتیجه: ${result}`;
+    }
+  </script>
+</body>
+</html>
